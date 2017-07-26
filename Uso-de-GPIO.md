@@ -1,4 +1,4 @@
-# [Uso de gpio](http://elinux.org/RPi_GPIO_Code_Samples)
+# [Codigos en distintos lenguajes](http://elinux.org/RPi_GPIO_Code_Samples)
 ### Wiring
 Get and install wiringPi: http://wiringpi.com/download-and-install/
 
