@@ -109,8 +109,9 @@ int main(int argc, char **argv)
 
 ### pigpio
 
-pigpio provides all the standard GPIO features. In addition it provides hardware timed PWM suitable for servos, LEDs, and motors and samples/timestamps GPIOs 0-31 up to 1 million times per second (default 200 thousand).
-C documentation: http://abyz.co.uk/rpi/pigpio/cif.html
+pigpio provides all the standard GPIO features. In addition it provides hardware timed PWM suitable for servos, LEDs, and motors and samples/timestamps GPIOs 0-31 up to 1 million times per second (default 200 thousand).   
+
+C documentation: http://abyz.co.uk/rpi/pigpio/cif.html   
 Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html
 
 Compile
@@ -212,8 +213,11 @@ GPIO.output(18, GPIO.HIGH)
 
 ### pigpio
 
-pigpio Python scripts may be run on Windows, Macs, and Linux machines. Only the pigpio daemon needs to be running on the Pi. pigpio provides all the standard gpio features. In addition it provides hardware timed PWM suitable for servos, LEDs, and motors and samples/timestamps gpios 0-31 up to 1 million times per second (default 200 thousand).
-Python documentation: http://abyz.co.uk/rpi/pigpio/python.html
+pigpio Python scripts may be run on Windows, Macs, and Linux machines. Only the pigpio daemon needs to be running on the Pi. pigpio provides all the standard gpio features.  
+
+In addition it provides hardware timed PWM suitable for servos, LEDs, and motors and samples/timestamps gpios 0-31 up to 1 million times per second (default 200 thousand).  
+
+Python documentation: http://abyz.co.uk/rpi/pigpio/python.html  
 Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html
 
 pigpio scripts require that the pigpio daemon be running.
@@ -301,3 +305,186 @@ wiringpi2.digitalRead(6) # Read pin 6
 
 ## Shell
 
+### sysfs (Part of the raspbian operating system)
+
+For operating system versions prior to the raspbian Jessie release, the export and unexport of pins must be done as root. Since the raspbian Jessie release the pi user is a member of the group "gpio" and so control of the GPIO no longer requires a change to the root user. With Jessie, if using a script as in the code below, you'll need to put a 'sleep 1' command in between your 'export' and 'direction' commands to allow time for the operating system to set up the GPIO number specific direction file.
+
+```sh
+#!/bin/sh
+ 
+# GPIO numbers should be from this list
+# 0, 1, 4, 7, 8, 9, 10, 11, 14, 15, 17, 18, 21, 22, 23, 24, 25
+ 
+# Note that the GPIO numbers that you program here refer to the pins
+# of the BCM2835 and *not* the numbers on the pin header. 
+# So, if you want to activate GPIO7 on the header you should be 
+# using GPIO4 in this script. Likewise if you want to activate GPIO0
+# on the header you should be using GPIO17 here.
+ 
+# Set up GPIO 4 and set to output
+echo "4" > /sys/class/gpio/export
+echo "out" > /sys/class/gpio/gpio4/direction
+ 
+# Set up GPIO 7 and set to input
+echo "7" > /sys/class/gpio/export
+echo "in" > /sys/class/gpio/gpio7/direction
+ 
+# Write output
+echo "1" > /sys/class/gpio/gpio4/value
+ 
+# Read from input
+cat /sys/class/gpio/gpio7/value 
+ 
+# Clean up
+echo "4" > /sys/class/gpio/unexport
+echo "7" > /sys/class/gpio/unexport
+```
+
+### wiringPi (gpio utility)
+
+You need the wiringPi library from https://projects.drogon.net/raspberry-pi/wiringpi/download-and-install/. Once installed, there is a new command gpio which can be used as a non-root user to control the GPIO pins.   
+
+The man page
+```sh
+$ man gpio
+```
+has full details, but briefly:
+```sh
+$ gpio -g mode 17 out
+$ gpio -g mode 18 pwm
+
+$ gpio -g write 17 1
+$ gpio -g pwm 18 512
+```
+
+The -g flag tells the gpio program to use the BCM GPIO pin numbering scheme (otherwise it will use the wiringPi numbering scheme by default).   
+
+The gpio command can also control the internal pull-up and pull-down resistors:
+```sh
+$ gpio -g mode 17 up
+```
+
+This sets the pull-up resistor - however any change of mode, even setting a pin that's already set as an input to an input will remove the pull-up/pull-down resistors, so they may need to be reset.   
+
+Additionally, it can export/un-export the GPIO devices for use by other non-root programms - e.g. Python scripts. (Although you may need to drop the calls to GPIO.Setup() in the Python scripts, and do the setup separately in a little shell script, or call the gpio program from inside Python).
+
+```sh
+$ gpio export 17 out
+$ gpio export 18 in
+```
+
+These exports GPIO-17 and sets it to output, and exports GPIO-18 and sets it to input.   
+
+And when done:
+```sh
+$ gpio unexport 17
+```
+
+The export/unexport commands always use the BCM GPIO pin numbers regardless of the presence of the -g flag or not.    
+
+If you want to use the internal pull-up/down's with the /sys/class/gpio mechanisms, then you can set them after exporting them. So:
+```sh
+$ gpio -g export 4 in
+$ gpio -g mode 4 up
+```
+You can then use GPIO-4 as an input in your Python, Shell, Java, etc. programs without the use of an external resistor to pull the pin high. (If that's what you were after - for example, a simple push button switch taking the pin to ground)    
+
+A fully working example of a shell script using the GPIO pins can be found at http://project-downloads.drogon.net/files/gpioExamples/tuxx.sh.
+
+### pigpio (pigs utility)
+
+pigpio provides a command line utility pigs. pigs provides all the standard gpio features. In addition it provides hardware timed PWM suitable for servos, LEDs, and motors. Use man pigs or view the pigs documentation at http://abyz.co.uk/rpi/pigpio/pigs.html    
+Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html    
+Additional error information may be reported to /dev/pigerr. The following command will display any errors.
+
+```sh
+cat /dev/pigerr &
+```
+
+pigs requires that the pigpio daemon be running.
+```sh
+sudo pigpiod
+```sh
+For an example pigs script see x_pigs in the pigpio archive.   
+
+Examples
+```sh
+$ pigs modes 4 w # set gpio4 as output (write)
+$ pigs modes 17 w # set gpio17 as output (write)
+$ pigs modes 23 r # set gpio23 as input (read)
+$ pigs modes 24 0 # set gpio24 as ALT0
+
+$ pigs servo 4 1500 # start 1500 us servo pulses on gpio4
+
+$ pigs pwm 17 192 # start 75% dutycycle PWM on gpio17 (192/255 = 75%)
+
+$ pigs r 23 # read gpio23
+
+$ pigs w 24 1 # write 1 to gpio 24
+
+$ # servo may be abbreviated to s
+$ # pwm may be abbreviated to p
+$ # modes may be abbreviated to m
+
+$ pigs s 4 0 # stop servo pulses
+
+$ pigs p 17 0 # stop pwm
+```
+
+### pigpio (/dev/pigpio interface)
+
+pigpio provides command line access via the /dev/pigpio pipe.
+
+/dev/pigpio provides all the standard gpio features.
+
+In addition it provides hardware timed PWM suitable for servos, LEDs, and motors.
+
+The command set is identical to that used by pigs. Use man pigs or view the pigs documentation at http://abyz.co.uk/rpi/pigpio/pigs.html
+
+Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html
+
+The result of /dev/pigpio commands are written to /dev/pigout. The following command will display the results.
+```sh
+cat /dev/pigout &
+```
+Errors are reported to /dev/pigerr. The following command will display any errors.
+```sh
+cat /dev/pigerr &
+```
+The /dev/pigpio pipe interface requires that the pigpio daemon be running.
+```sh
+sudo pigpiod
+```
+For an example /dev/pigpio pipe script see x_pipe in the pigpio archive.   
+
+Examples
+```sh
+$ echo modes 4 w >/dev/pigpio # set gpio4 as output (write)
+$ echo modes 17 w  >/dev/pigpio # set gpio17 as output (write)
+$ echo modes 23 r  >/dev/pigpio # set gpio23 as input (read)
+$ echo modes 24 0  >/dev/pigpio # set gpio24 as ALT0
+
+$ echo servo 4 1500  >/dev/pigpio # start 1500 us servo pulses on gpio4
+
+$ echo pwm 17 192  >/dev/pigpio # start 75% dutycycle PWM on gpio17 (192/255 = 75%)
+
+$ echo r 23  >/dev/pigpio # read gpio23
+
+$ echo w 24 1  >/dev/pigpio # write 1 to gpio 24
+
+$ # servo may be abbreviated to s
+$ # pwm may be abbreviated to p
+$ # modes may be abbreviated to m
+
+$ echo s 4 0  >/dev/pigpio # stop servo pulses
+
+$ echo p 17 0  >/dev/pigpio # stop pwm
+```
+## Benchmarks
+### Toggling gpios
+
+For information about the relative performance at toggling GPIOs for each approach, and a comparison of original Pi vs. Raspberry Pi 2, see:   
+
+- http://codeandlife.com/2012/07/03/benchmarking-raspberry-pi-gpio-speed/
+- http://codeandlife.com/2015/03/25/raspberry-pi-2-vs-1-gpio-benchmark/
+ 
