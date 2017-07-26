@@ -507,6 +507,65 @@ It was tested coding a Square wave.
 | C | WiringPi GPIO wiringPiSetupGpio() | 4.6 MHz | 9.4 MHz |
 | C | WiringPi sys wiringPiSetupSys() | 120 kHz | 185 kHz |
 
+### C Native library: Maximum performance
+```c
+// Set GPIO pin 4 to output
+INP_GPIO(4); // must use INP_GPIO before we can use OUT_GPIO
+OUT_GPIO(4);
+
+while(1) {
+  GPIO_SET = 1<<4;
+  GPIO_CLR = 1<<4;
+}
+```
+
+### C with BCM2835 library
+```c
+#include <bcm2835.h>
+
+#define PIN RPI_GPIO_P1_07 // GPIO 4
+
+int main(int argc, char *argv[]) {
+    if(!bcm2835_init())
+        return 1;
+
+    // Set the pin to be an output
+    bcm2835_gpio_fsel(PIN, BCM2835_GPIO_FSEL_OUTP);
+
+    while(1) { // Blink
+        bcm2835_gpio_write(PIN, HIGH);
+        //delay(500);
+        bcm2835_gpio_write(PIN, LOW);
+        //delay(500);
+    }
+
+    return 0;
+}
+```
+
+### C with WiringPi
+```c
+#include <wiringPi.h>
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+
+int main() {
+  if (wiringPiSetup () == -1)
+    exit (1) ;
+
+  pinMode(7, OUTPUT);
+
+  while(1) {
+    digitalWrite(7, 0);
+    digitalWrite(7, 1);
+  }
+
+  return 0 ;
+}
+```
+
 ### Python with RPi.GPIO
 ```py
 import RPi.GPIO as GPIO
