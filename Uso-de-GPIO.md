@@ -1,4 +1,4 @@
-# [Codigos en distintos lenguajes](http://elinux.org/RPi_GPIO_Code_Samples)
+# [Read/Write en C, Python y Shell](http://elinux.org/RPi_GPIO_Code_Samples)
 # C
 ### Wiring
 Get and install wiringPi: http://wiringpi.com/download-and-install/
