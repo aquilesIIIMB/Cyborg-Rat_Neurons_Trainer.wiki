@@ -121,7 +121,7 @@ $ gcc -o pulse pulse.c -lpigpio -lrt -lpthread
 
 Run
 ```sh
-sudo ./pulse
+$ sudo ./pulse
 ```
 ```c
 /*
@@ -226,7 +226,7 @@ $ sudo pigpiod
 ```
 They do not need to be run as root.
 ```sh
-./pulse.py
+$ ./pulse.py
 ```
 
 ```py
@@ -398,13 +398,14 @@ Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html
 Additional error information may be reported to /dev/pigerr. The following command will display any errors.
 
 ```sh
-cat /dev/pigerr &
+$ cat /dev/pigerr &
 ```
 
 pigs requires that the pigpio daemon be running.
 ```sh
-sudo pigpiod
-```sh
+$ sudo pigpiod
+```
+
 For an example pigs script see x_pigs in the pigpio archive.   
 
 Examples
@@ -445,16 +446,18 @@ Download and install pigpio: http://abyz.co.uk/rpi/pigpio/download.html
 
 The result of /dev/pigpio commands are written to /dev/pigout. The following command will display the results.
 ```sh
-cat /dev/pigout &
+$ cat /dev/pigout &
 ```
 Errors are reported to /dev/pigerr. The following command will display any errors.
 ```sh
-cat /dev/pigerr &
+$ cat /dev/pigerr &
 ```
+
 The /dev/pigpio pipe interface requires that the pigpio daemon be running.
 ```sh
-sudo pigpiod
+$ sudo pigpiod
 ```
+
 For an example /dev/pigpio pipe script see x_pipe in the pigpio archive.   
 
 Examples
