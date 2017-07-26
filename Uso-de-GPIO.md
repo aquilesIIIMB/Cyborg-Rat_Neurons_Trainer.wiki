@@ -491,4 +491,44 @@ For information about the relative performance at toggling GPIOs for each approa
 - http://codeandlife.com/2012/07/03/benchmarking-raspberry-pi-gpio-speed/
 - http://codeandlife.com/2015/03/25/raspberry-pi-2-vs-1-gpio-benchmark/
 
+### Summary of results
+
+It was tested coding a Square wave.   
+
+|Language|Library|Pi 1|Pi 2|
+|Shell|/proc/mem access|2.8 kHz|7.0 kHz|
+|Shell|WiringPi gpio utility|40 Hz|95 Hz|
+|Python|RPi.GPIO|70 kHz|243 kHz|
+|Python|wiringpi2 bindings|28 kHz|103 kHz|
+|C|Native library|22 MHz|41.7 MHz|
+|C|BCM2835|5.4 MHz|7.2 MHz|
+|C|WiringPi normal GPIO wiringPiSetup()|4.1 MHz|9.3 MHz|
+|C|WiringPi GPIO wiringPiSetupGpio()|4.6 MHz|9.4 MHz|
+|C|WiringPi sys wiringPiSetupSys()|120 kHz|185 kHz|
+
+### Python with RPi.GPIO
+```py
+import RPi.GPIO as GPIO
+
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(4, GPIO.OUT)
+
+while True:
+    GPIO.output(4, True)
+    GPIO.output(4, False)
+```
+### Python with WiringPi2 bindings
+```py
+import wiringpi2
+
+io = wiringpi2.GPIO(wiringpi2.GPIO.WPI_MODE_PINS)
+
+io.pinMode(7,io.OUTPUT)
+
+while True:
+    io.digitalWrite(7,io.HIGH)
+    io.digitalWrite(7,io.LOW)
+```
+
  
