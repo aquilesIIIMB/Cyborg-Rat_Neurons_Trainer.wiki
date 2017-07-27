@@ -9,7 +9,10 @@ Se puede usar el programa Angry pi Scanner para leer en q puerto esta la raspber
 # Pinout Raspberry Pi
 
 ## Raspberry pi Zero
-<img src="http://pi4j.com/images/j8header-zero-large.png" width="48">
+<!--Se usa HTML code-->
+<a href="https://pinout.xyz/pinout/pin7_gpio4#">
+  <img src="http://pi4j.com/images/j8header-zero-large.png" alt="PinOutRPIZ" width="60">
+</a> 
 
 
 
