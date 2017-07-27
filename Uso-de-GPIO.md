@@ -490,6 +490,7 @@ For information about the relative performance at toggling GPIOs for each approa
 
 - http://codeandlife.com/2012/07/03/benchmarking-raspberry-pi-gpio-speed/
 - http://codeandlife.com/2015/03/25/raspberry-pi-2-vs-1-gpio-benchmark/
+- https://github.com/jokkebk/rpi-gpio-benchmark
 
 ### Summary of results
 
