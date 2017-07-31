@@ -1,3 +1,4 @@
+![Intan](http://intantech.com/images/intan_banner_d.gif)
 # RHD2000 Series 
 ## Amplifier Evaluation System
 -http://intantech.com/RHD2000_evaluation_system.html   
@@ -14,3 +15,15 @@
 ## USB/FPGA interface: Rhythm
 -http://intantech.com/products_RHD2000_Rhythm.html   
 -[Documentation](http://intantech.com/files/Intan_RHD2000_USB_FPGA_interface.pdf)
+
+# Software
+## IntanEvalBrd
+-https://github.com/allenyin/IntanEvalBrd
+
+## Intan.jl
+-[Overview](http://intanjl.readthedocs.io/en/latest/install_overview.html)   
+-[Documentation](https://media.readthedocs.org/pdf/intanjl/latest/intanjl.pdf)   
+-[Julia API for Intan RHD2000](https://github.com/paulmthompson/Intan.jl)   
+-[Plugin OpenEphys Rhythm](https://open-ephys.atlassian.net/wiki/display/OEW/Rhythm+FPGA)   
+
+
