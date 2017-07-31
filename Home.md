@@ -17,6 +17,9 @@ Se puede usar el programa [Angry pi Scanner](http://angryip.org/download/#window
 # Stream Files
 ## Wifi
 -[How to stream files from Raspberry Pi to a smartphone](http://www.techradar.com/news/computing/pc/how-to-stream-files-to-a-smartphone-from-raspberry-pi-1147006)
+-[API allows you to read/control GPIO remotely](https://www.hackster.io/anaptfox/building-an-api-for-your-raspberry-pi-zero-w-29c4fb#schematics)   
+-[]()
+
 
 
 
