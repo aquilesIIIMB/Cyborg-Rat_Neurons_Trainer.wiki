@@ -19,6 +19,7 @@
 # Software
 ## IntanEvalBrd
 -https://github.com/allenyin/IntanEvalBrd
+-[Open Ephys GUI with Intan RHD2000 USB acq board Blog](https://groups.google.com/forum/#!msg/open-ephys/70H8j_5XVlM/5RLdlC7GCAAJ)
 
 ## Intan.jl
 -[Overview](http://intanjl.readthedocs.io/en/latest/install_overview.html)   
