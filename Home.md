@@ -14,7 +14,8 @@ Se puede usar el programa [Angry pi Scanner](http://angryip.org/download/#window
   <img src="http://pi4j.com/images/j8header-zero-large.png" alt="PinOutRPIZ" width="480">
 </a> 
 
-## Stream Files
+# Stream Files
+## Wifi
 -[How to stream files from Raspberry Pi to a smartphone](http://www.techradar.com/news/computing/pc/how-to-stream-files-to-a-smartphone-from-raspberry-pi-1147006)
 
 
