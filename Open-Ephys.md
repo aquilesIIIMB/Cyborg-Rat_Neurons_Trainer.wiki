@@ -9,5 +9,14 @@
 - https://wiki.ubuntu.com/ARM/RaspberryPi
 - https://www.ubuntu.com/desktop/snappy
 
-[![Open Ephys GUI](http://jvoigts.scripts.mit.edu/blog/assets/just_logo_big.png/)](http://www.open-ephys.org/gui/)
+<!--Se usa HTML code-->
+<a href="http://www.open-ephys.org/gui/">
+  <img src="http://jvoigts.scripts.mit.edu/blog/assets/just_logo_big.png" alt="Open Ephys GUI" width="480">
+</a> 
+
+- [How to install, use, and modify the GUI](https://open-ephys.atlassian.net/wiki/display/OEW/Open+Ephys+GUI)
+- [Tutorial](https://open-ephys.atlassian.net/wiki/display/OEW/Tutorial)
+- https://github.com/open-ephys/plugin-GUI
+- [How to work DAQ](https://open-ephys.atlassian.net/wiki/display/OEW/How+it+works)
+- [Expand the capabilities of your system with plugins](http://www.open-ephys.org/plugins/)
 
