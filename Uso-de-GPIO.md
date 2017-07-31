@@ -483,6 +483,10 @@ $ echo s 4 0  >/dev/pigpio # stop servo pulses
 
 $ echo p 17 0  >/dev/pigpio # stop pwm
 ```
+
+## Tutorial
+[Sparkfun](https://learn.sparkfun.com/tutorials/raspberry-gpio/introduction)
+
 ## Benchmarks
 ### Toggling gpios
 
